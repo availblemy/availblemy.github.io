@@ -11,7 +11,7 @@ jobs:
     permissions:
       contents: write
     env:
-      GITHUB_TOKEN: ${{ secrets.HEXO_PROJECTS_SYNC }}
+      GITHUB_TOKEN: ${{ secrets.PROJECT_SYNC_TOKEN }}
 
     steps:
       - name: Checkout blog source
@@ -32,7 +32,7 @@ jobs:
 
       - name: Fetch projects from GitHub API and commit
         env:
-          GITHUB_TOKEN: ${{ secrets.HEXO_PROJECTS_SYNC }}
+          GITHUB_TOKEN: ${{ secrets.PROJECT_SYNC_TOKEN }}
         run: |
           node scripts/sync-projects.js
 
